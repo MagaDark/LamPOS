@@ -1,0 +1,628 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ЛамPOS — премиальная POS-система для ресторанов и кофеен</title>
+    <meta
+      name="description"
+      content="ЛамPOS — современная POS-платформа для ресторанов и кофеен: заказы, кухня, склад, лояльность, доставка и отчеты."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=Sora:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ["Sora", "system-ui", "sans-serif"],
+              body: ["IBM Plex Sans", "system-ui", "sans-serif"],
+            },
+            colors: {
+              ink: "#0B0D10",
+              panel: "#12161C",
+              panel2: "#171D25",
+              stroke: "rgba(255, 255, 255, 0.08)",
+              lime: "#A3FF5A",
+              gold: "#F6C768",
+              goldSoft: "rgba(246, 199, 104, 0.16)",
+            },
+            boxShadow: {
+              soft: "0 18px 60px rgba(0, 0, 0, 0.55)",
+              glow: "0 0 80px rgba(163, 255, 90, 0.2)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        font-family: "IBM Plex Sans", system-ui, sans-serif;
+        background: #0b0d10;
+        color: #f5f6f7;
+      }
+
+      .noise {
+        background-image: radial-gradient(
+            rgba(255, 255, 255, 0.04) 1px,
+            transparent 0
+          ),
+          radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 0);
+        background-position: 0 0, 25px 25px;
+        background-size: 50px 50px;
+        opacity: 0.35;
+      }
+
+      .hero-glow {
+        background: radial-gradient(circle at top, rgba(163, 255, 90, 0.2), transparent 55%),
+          radial-gradient(circle at 30% 30%, rgba(246, 199, 104, 0.22), transparent 50%),
+          linear-gradient(120deg, rgba(15, 18, 22, 0.9), rgba(11, 13, 16, 0.95));
+      }
+
+      .parallax {
+        will-change: transform;
+        transition: transform 0.1s linear;
+      }
+
+      .reveal {
+        opacity: 0;
+        transform: translateY(16px);
+        transition: opacity 0.7s ease, transform 0.7s ease;
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .floating {
+        animation: float 12s ease-in-out infinite;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-18px);
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-ink text-white">
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+      const { useEffect } = React;
+
+      const navigation = [
+        { label: "Платформа", href: "#platform" },
+        { label: "Возможности", href: "#features" },
+        { label: "Интеграции", href: "#integrations" },
+        { label: "Тарифы", href: "#pricing" },
+        { label: "Отзывы", href: "#reviews" },
+        { label: "FAQ", href: "#faq" },
+        { label: "Контакты", href: "#contact" },
+      ];
+
+      const features = [
+        {
+          title: "Заказы и касса",
+          text: "Мгновенные продажи, разделение чеков, модификаторы и готовые сценарии для кофеен.",
+        },
+        {
+          title: "Кухня и бар",
+          text: "KDS-экран со статусами, таймерами и приоритетами. Никаких потерянных чеков.",
+        },
+        {
+          title: "Склад и себестоимость",
+          text: "Автосписание, техкарты, контроль остатков и маржинальности по каждому блюду.",
+        },
+        {
+          title: "Лояльность",
+          text: "Бонусы, уровни, рассылки, персональные предложения и клиентская база.",
+        },
+        {
+          title: "Доставка",
+          text: "Самовывоз, доставка, статусы, курьеры и уведомления для гостей.",
+        },
+        {
+          title: "Отчеты",
+          text: "Панель руководителя, выручка, средний чек, KPI и сравнительная аналитика.",
+        },
+      ];
+
+      const integrations = [
+        "Банки и эквайринг",
+        "Telegram и уведомления",
+        "1С и выгрузки",
+        "Онлайн-касса",
+        "Принтеры и оборудование",
+        "BI-коннекторы",
+      ];
+
+      const plans = [
+        {
+          name: "Старт",
+          price: "от 2 990 ₽",
+          text: "Для одной точки",
+          items: ["Касса и заказы", "KDS кухня", "Базовые отчеты", "Онлайн-касса"],
+        },
+        {
+          name: "Рост",
+          price: "от 6 990 ₽",
+          text: "Для сети кофеен",
+          items: [
+            "Склад и техкарты",
+            "Лояльность",
+            "Доставка и самовывоз",
+            "Интеграции с банками",
+          ],
+          featured: true,
+        },
+        {
+          name: "Премиум",
+          price: "Индивидуально",
+          text: "Для ресторанных групп",
+          items: ["SLA 24/7", "BI-аналитика", "Персональные интеграции", "Выделенный менеджер"],
+        },
+      ];
+
+      const faqs = [
+        {
+          question: "Сколько времени занимает запуск?",
+          answer:
+            "Обычно от 3 до 7 дней: настройка меню, обучение команды, интеграции и тестовая смена.",
+        },
+        {
+          question: "Есть ли офлайн-режим?",
+          answer:
+            "Да, касса продолжает работать без интернета, а данные синхронизируются при восстановлении связи.",
+        },
+        {
+          question: "Можно ли перенести меню из другой системы?",
+          answer:
+            "Да, мы импортируем данные из Excel/CSV и при необходимости переносим справочники и историю.",
+        },
+        {
+          question: "Подходит ли LamPOS для франшиз?",
+          answer:
+            "Да, есть централизованное управление ценами, правами и стандартами для сети.",
+        },
+      ];
+
+      function useReveal() {
+        useEffect(() => {
+          const elements = document.querySelectorAll(".reveal");
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                }
+              });
+            },
+            { threshold: 0.2 }
+          );
+
+          elements.forEach((el) => observer.observe(el));
+
+          return () => observer.disconnect();
+        }, []);
+      }
+
+      function useParallax() {
+        useEffect(() => {
+          const elements = document.querySelectorAll("[data-speed]");
+          const handle = () => {
+            const scrollY = window.scrollY;
+            elements.forEach((el) => {
+              const speed = Number(el.dataset.speed || 0);
+              el.style.transform = `translate3d(0, ${scrollY * speed}px, 0)`;
+            });
+          };
+
+          handle();
+          window.addEventListener("scroll", handle, { passive: true });
+          return () => window.removeEventListener("scroll", handle);
+        }, []);
+      }
+
+      function App() {
+        useReveal();
+        useParallax();
+
+        return (
+          <div className="relative overflow-hidden">
+            <div className="absolute inset-0 noise pointer-events-none"></div>
+
+            <header className="sticky top-0 z-50 border-b border-white/5 backdrop-blur-xl bg-ink/80">
+              <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
+                <div className="flex items-center gap-3 font-display text-lg font-semibold">
+                  <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-lime to-gold text-ink shadow-glow">
+                    <svg
+                      width="22"
+                      height="22"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      className="text-ink"
+                      aria-hidden="true"
+                    >
+                      <path
+                        d="M3 19L12 5l4.5 7 2.2-3.4L21 19H3z"
+                        fill="currentColor"
+                      />
+                    </svg>
+                  </div>
+                  ЛамPOS
+                </div>
+                <nav className="hidden items-center gap-6 text-sm text-white/70 md:flex">
+                  {navigation.map((item) => (
+                    <a key={item.href} href={item.href} className="transition hover:text-white">
+                      {item.label}
+                    </a>
+                  ))}
+                </nav>
+                <a
+                  href="#contact"
+                  className="rounded-full bg-gradient-to-r from-gold to-lime px-5 py-2 text-sm font-semibold text-ink shadow-soft"
+                >
+                  Запросить демо
+                </a>
+              </div>
+            </header>
+
+            <section className="hero-glow relative">
+              <div className="absolute -left-32 top-24 h-80 w-80 rounded-full bg-lime/20 blur-[120px] parallax" data-speed="0.08"></div>
+              <div className="absolute right-0 top-40 h-72 w-72 rounded-full bg-gold/25 blur-[110px] parallax" data-speed="0.05"></div>
+              <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-6 py-20 md:grid-cols-[1.1fr_0.9fr]">
+                <div className="space-y-6">
+                  <div className="reveal inline-flex items-center gap-2 rounded-full border border-gold/40 bg-goldSoft px-4 py-1 text-xs uppercase tracking-[0.3em] text-gold">
+                    Лам — вершина сервиса для HoReCa
+                  </div>
+                  <h1 className="reveal font-display text-4xl font-semibold leading-tight md:text-6xl">
+                    ЛамPOS — касса, которая <span className="text-lime">ускоряет сервис</span> и держит бизнес под
+                    контролем.
+                  </h1>
+                  <p className="reveal max-w-xl text-lg text-white/70">
+                    Дружелюбный интерфейс для бариста и официантов, строгая аналитика для владельцев, стабильность для
+                    команды.
+                  </p>
+                  <div className="reveal flex flex-wrap gap-4">
+                    <a
+                      href="#contact"
+                      className="rounded-full bg-gradient-to-r from-lime to-gold px-6 py-3 text-sm font-semibold text-ink shadow-soft"
+                    >
+                      Запросить демо
+                    </a>
+                    <a
+                      href="#pricing"
+                      className="rounded-full border border-white/10 px-6 py-3 text-sm font-semibold text-white/80 transition hover:border-white/30 hover:text-white"
+                    >
+                      Цены
+                    </a>
+                  </div>
+                  <div className="reveal flex flex-wrap gap-6 text-sm text-white/60">
+                    <div className="flex items-center gap-2">
+                      <span className="h-2 w-2 rounded-full bg-lime"></span>
+                      Запуск 3-7 дней
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="h-2 w-2 rounded-full bg-gold"></span>
+                      SLA 99.9%
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <span className="h-2 w-2 rounded-full bg-white/50"></span>
+                      1200+ точек
+                    </div>
+                  </div>
+                </div>
+
+                <div className="relative reveal">
+                  <div className="floating absolute -top-6 right-4 rounded-2xl border border-white/10 bg-panel2/80 px-4 py-3 text-xs text-white/70 shadow-soft">
+                    Средний чек +18%
+                  </div>
+                  <div className="rounded-3xl border border-white/10 bg-panel/80 p-6 shadow-soft">
+                    <div className="flex items-center justify-between">
+                      <h3 className="font-display text-lg">Интерфейс кассира</h3>
+                      <span className="rounded-full bg-lime/20 px-3 py-1 text-xs text-lime">Live</span>
+                    </div>
+                    <div className="mt-6 grid gap-3">
+                      {["Латте 300 мл", "Капучино", "Раф лавандовый", "Круассан миндальный"].map((item) => (
+                        <div
+                          key={item}
+                          className="flex items-center justify-between rounded-2xl border border-white/5 bg-panel2 px-4 py-3 text-sm text-white/80"
+                        >
+                          {item}
+                          <span className="text-white/50">₽</span>
+                        </div>
+                      ))}
+                    </div>
+                    <div className="mt-6 rounded-2xl border border-white/10 bg-gradient-to-r from-panel2 to-panel px-4 py-4 text-sm text-white/70">
+                      <div className="flex items-center justify-between font-semibold text-white">
+                        Итого
+                        <span>1 240 ₽</span>
+                      </div>
+                      <div className="mt-2 text-xs">Гость: Анна С.</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="platform" className="mx-auto max-w-6xl px-6 py-20">
+              <div className="grid gap-10 md:grid-cols-[0.9fr_1.1fr]">
+                <div className="space-y-6">
+                  <p className="reveal text-sm uppercase tracking-[0.3em] text-gold">Проблема</p>
+                  <h2 className="reveal font-display text-3xl md:text-4xl">
+                    Обычные кассы тормозят сервис и создают хаос на кухне.
+                  </h2>
+                  <p className="reveal text-white/70">
+                    Медленные интерфейсы, путаница в заказах, отсутствие контроля себестоимости и никакой прозрачности по
+                    сменам.
+                  </p>
+                </div>
+                <div className="reveal space-y-6 rounded-3xl border border-white/10 bg-panel/80 p-8 shadow-soft">
+                  <p className="text-sm uppercase tracking-[0.3em] text-lime">Решение</p>
+                  <h3 className="font-display text-2xl">ЛамPOS выстраивает процесс как в премиум-сервисе.</h3>
+                  <ul className="space-y-3 text-white/70">
+                    <li>• Заказ оформляется за 2–3 касания.</li>
+                    <li>• Кухня видит статус, таймер и приоритет.</li>
+                    <li>• Владелец получает аналитику в реальном времени.</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <section id="features" className="mx-auto max-w-6xl px-6 py-20">
+              <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+                <div>
+                  <p className="reveal text-sm uppercase tracking-[0.3em] text-gold">Возможности</p>
+                  <h2 className="reveal font-display text-3xl md:text-4xl">Единая система для зала, кухни и владельца.</h2>
+                </div>
+                <p className="reveal max-w-md text-white/70">
+                  Все модули работают вместе, без отдельных сервисов и разрозненных отчетов.
+                </p>
+              </div>
+              <div className="mt-12 grid gap-6 md:grid-cols-3">
+                {features.map((feature) => (
+                  <div key={feature.title} className="reveal rounded-3xl border border-white/10 bg-panel/80 p-6 shadow-soft">
+                    <h3 className="font-display text-xl">{feature.title}</h3>
+                    <p className="mt-3 text-white/70">{feature.text}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section id="integrations" className="mx-auto max-w-6xl px-6 py-20">
+              <div className="reveal rounded-3xl border border-white/10 bg-panel/80 p-10 shadow-soft">
+                <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+                  <div>
+                    <p className="text-sm uppercase tracking-[0.3em] text-gold">Интеграции</p>
+                    <h2 className="font-display text-3xl md:text-4xl">Подключаем ключевые сервисы для HoReCa.</h2>
+                  </div>
+                  <p className="max-w-md text-white/70">
+                    LamPOS легко встраивается в текущую инфраструктуру: платежи, учет, уведомления, доставка.
+                  </p>
+                </div>
+                <div className="mt-10 grid gap-4 md:grid-cols-3">
+                  {integrations.map((item) => (
+                    <div
+                      key={item}
+                      className="rounded-2xl border border-white/5 bg-panel2/80 px-5 py-4 text-sm text-white/80"
+                    >
+                      {item}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            <section id="interface" className="mx-auto max-w-6xl px-6 py-20">
+              <div className="reveal flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+                <div>
+                  <p className="text-sm uppercase tracking-[0.3em] text-gold">Интерфейс</p>
+                  <h2 className="font-display text-3xl md:text-4xl">Клиентоориентированный дизайн для команды.</h2>
+                </div>
+                <p className="max-w-md text-white/70">
+                  Сцены, карточки меню, быстрые действия и статусная лента кухни.
+                </p>
+              </div>
+              <div className="mt-12 grid gap-6 md:grid-cols-[1.1fr_0.9fr]">
+                <div className="reveal rounded-3xl border border-white/10 bg-panel/80 p-6 shadow-soft">
+                  <div className="mb-4 flex items-center justify-between text-sm text-white/60">
+                    <span>Экран кассира</span>
+                    <span>Плейсхолдер</span>
+                  </div>
+                  <div className="grid gap-4">
+                    <div className="h-40 rounded-2xl border border-dashed border-white/15 bg-panel2/80"></div>
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="h-32 rounded-2xl border border-dashed border-white/15 bg-panel2/80"></div>
+                      <div className="h-32 rounded-2xl border border-dashed border-white/15 bg-panel2/80"></div>
+                    </div>
+                  </div>
+                </div>
+                <div className="reveal space-y-4">
+                  <div className="rounded-2xl border border-white/10 bg-panel/80 p-5 shadow-soft">
+                    <div className="text-sm text-white/60">KDS экран кухни</div>
+                    <div className="mt-3 h-32 rounded-2xl border border-dashed border-white/15 bg-panel2/80"></div>
+                  </div>
+                  <div className="rounded-2xl border border-white/10 bg-panel/80 p-5 shadow-soft">
+                    <div className="text-sm text-white/60">Отчеты и аналитика</div>
+                    <div className="mt-3 h-32 rounded-2xl border border-dashed border-white/15 bg-panel2/80"></div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="pricing" className="mx-auto max-w-6xl px-6 py-20">
+              <div className="reveal flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+                <div>
+                  <p className="text-sm uppercase tracking-[0.3em] text-gold">Тарифы</p>
+                  <h2 className="font-display text-3xl md:text-4xl">Выберите уровень LamPOS под масштаб бизнеса.</h2>
+                </div>
+                <p className="max-w-md text-white/70">Оплата помесячно или годом. Включаем поддержку и обновления.</p>
+              </div>
+              <div className="mt-12 grid gap-6 md:grid-cols-3">
+                {plans.map((plan) => (
+                  <div
+                    key={plan.name}
+                    className={`reveal rounded-3xl border ${
+                      plan.featured ? "border-lime/40 bg-panel2/90" : "border-white/10 bg-panel/80"
+                    } p-6 shadow-soft`}
+                  >
+                    <div className="flex items-center justify-between">
+                      <h3 className="font-display text-xl">{plan.name}</h3>
+                      {plan.featured && (
+                        <span className="rounded-full bg-lime/20 px-3 py-1 text-xs text-lime">Лучший выбор</span>
+                      )}
+                    </div>
+                    <p className="mt-4 text-2xl font-semibold">{plan.price}</p>
+                    <p className="mt-2 text-sm text-white/60">{plan.text}</p>
+                    <ul className="mt-6 space-y-2 text-sm text-white/70">
+                      {plan.items.map((item) => (
+                        <li key={item}>• {item}</li>
+                      ))}
+                    </ul>
+                    <a
+                      href="#contact"
+                      className="mt-6 inline-flex rounded-full border border-white/10 px-5 py-2 text-sm font-semibold text-white/80 transition hover:border-white/30 hover:text-white"
+                    >
+                      Подключить
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section id="reviews" className="mx-auto max-w-6xl px-6 py-20">
+              <div className="reveal flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+                <div>
+                  <p className="text-sm uppercase tracking-[0.3em] text-gold">Отзывы</p>
+                  <h2 className="font-display text-3xl md:text-4xl">Команды ценят LamPOS за скорость и ясность.</h2>
+                </div>
+                <p className="max-w-md text-white/70">
+                  Реальные отзывы владельцев и управляющих кофеен, которые сравнивали нас с SkyPos.
+                </p>
+              </div>
+              <div className="mt-12 grid gap-6 md:grid-cols-3">
+                {[
+                  "Ускорили смену на 20%. Бариста перестали путаться в заказах.",
+                  "Наконец-то вижу маржу по блюдам и можно быстро менять цены.",
+                  "Интерфейс настолько понятный, что обучение заняло один день.",
+                ].map((text, index) => (
+                  <div key={text} className="reveal rounded-3xl border border-white/10 bg-panel/80 p-6 shadow-soft">
+                    <p className="text-white/70">“{text}”</p>
+                    <div className="mt-4 text-sm text-white/50">
+                      {index === 0 && "Алексей, сеть кофеен"}
+                      {index === 1 && "София, ресторанный холдинг"}
+                      {index === 2 && "Денис, управляющий кофейни"}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section id="faq" className="mx-auto max-w-6xl px-6 py-20">
+              <div className="reveal flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
+                <div>
+                  <p className="text-sm uppercase tracking-[0.3em] text-gold">FAQ</p>
+                  <h2 className="font-display text-3xl md:text-4xl">Частые вопросы о LamPOS.</h2>
+                </div>
+                <p className="max-w-md text-white/70">Если нужен развернутый расчет — напишите нам.</p>
+              </div>
+              <div className="mt-12 grid gap-4">
+                {faqs.map((faq) => (
+                  <div key={faq.question} className="reveal rounded-2xl border border-white/10 bg-panel/80 p-6">
+                    <h3 className="font-display text-lg">{faq.question}</h3>
+                    <p className="mt-3 text-white/70">{faq.answer}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section id="contact" className="mx-auto max-w-6xl px-6 py-20">
+              <div className="reveal rounded-3xl border border-white/10 bg-panel/80 p-10 shadow-soft">
+                <div className="grid gap-10 md:grid-cols-[1fr_1.1fr]">
+                  <div>
+                    <p className="text-sm uppercase tracking-[0.3em] text-gold">Контакты</p>
+                    <h2 className="mt-4 font-display text-3xl md:text-4xl">Готовы обсудить LamPOS?</h2>
+                    <p className="mt-4 text-white/70">
+                      Оставьте заявку — покажем демо, подскажем оптимальную конфигурацию и план внедрения.
+                    </p>
+                    <div className="mt-6 space-y-2 text-sm text-white/60">
+                      <div>sales@lampos.io</div>
+                      <div>+7 (928) 269-77-22</div>
+                      <div>г. Грозный</div>
+                    </div>
+                  </div>
+                  <form className="grid gap-4">
+                    <input
+                      className="w-full rounded-2xl border border-white/10 bg-panel2/80 px-4 py-3 text-sm text-white placeholder:text-white/40"
+                      placeholder="Имя"
+                      required
+                    />
+                    <input
+                      className="w-full rounded-2xl border border-white/10 bg-panel2/80 px-4 py-3 text-sm text-white placeholder:text-white/40"
+                      placeholder="Email"
+                      type="email"
+                      required
+                    />
+                    <input
+                      className="w-full rounded-2xl border border-white/10 bg-panel2/80 px-4 py-3 text-sm text-white placeholder:text-white/40"
+                      placeholder="Название заведения"
+                    />
+                    <textarea
+                      className="min-h-[120px] w-full rounded-2xl border border-white/10 bg-panel2/80 px-4 py-3 text-sm text-white placeholder:text-white/40"
+                      placeholder="Коротко о вашем проекте"
+                    ></textarea>
+                    <button
+                      type="submit"
+                      className="rounded-full bg-gradient-to-r from-gold to-lime px-6 py-3 text-sm font-semibold text-ink shadow-soft"
+                    >
+                      Отправить заявку
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </section>
+
+            <footer className="border-t border-white/5">
+              <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-6 py-12 md:flex-row md:items-center">
+                <div className="space-y-2">
+                  <div className="font-display text-lg">ЛамPOS</div>
+                  <div className="text-sm text-white/50">
+                    Лам означает «гора» — высота сервиса и контроля для ресторанов и кофеен.
+                  </div>
+                </div>
+                <div className="flex flex-wrap gap-4 text-sm text-white/60">
+                  <a href="#pricing" className="hover:text-white">Цены</a>
+                  <a href="#integrations" className="hover:text-white">Интеграции</a>
+                  <a href="#faq" className="hover:text-white">FAQ</a>
+                  <a href="#contact" className="hover:text-white">Контакты</a>
+                </div>
+                <div className="text-sm text-white/40">© 2026 LamPOS</div>
+              </div>
+            </footer>
+          </div>
+        );
+      }
+
+      ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,52 @@
+name: e2e
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  e2e:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:15
+        env:
+          POSTGRES_DB: lampos
+          POSTGRES_USER: lampos
+          POSTGRES_PASSWORD: lampos
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U lampos -d lampos"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+      redis:
+        image: redis:7
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      DATABASE_URL: postgres://lampos:lampos@localhost:5432/lampos
+      REDIS_URL: redis://localhost:6379
+      JWT_ACCESS_SECRET: ci_access
+      JWT_REFRESH_SECRET: ci_refresh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - name: Install psql client
+        run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Install deps
+        run: npm ci
+      - name: Migrate DB
+        run: npm run db:migrate
+      - name: Run e2e
+        run: npm run test:e2e

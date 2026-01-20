@@ -1,0 +1,127 @@
+
+> dev
+> ts-node -r tsconfig-paths/register apps/api/src/main.ts
+
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:42 [32m    LOG[39m [38;5;3m[NestFactory] [39m[32mStarting Nest application...[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mRedisModule dependencies initialized[39m[38;5;3m +66ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mJwtModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mHealthModule dependencies initialized[39m[38;5;3m +4ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigHostModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mMenuModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mIdempotencyModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mConfigModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPrintModule dependencies initialized[39m[38;5;3m +3ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mShiftsModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAuthModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mAppModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mKdsModule dependencies initialized[39m[38;5;3m +1ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mOrdersModule dependencies initialized[39m[38;5;3m +3ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mPaymentsModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[InstanceLoader] [39m[32mReportsModule dependencies initialized[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mHealthController {/health}:[39m[38;5;3m +15ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/health, GET} route[39m[38;5;3m +7ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/health/secure, GET} route[39m[38;5;3m +3ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mAuthController {/auth}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/auth/login, POST} route[39m[38;5;3m +3ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/auth/refresh, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/auth/logout, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mMenuController {/}:[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/menu, GET} route[39m[38;5;3m +3ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/categories, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/categories, POST} route[39m[38;5;3m +3ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/categories/:id, PATCH} route[39m[38;5;3m +3ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/items, GET} route[39m[38;5;3m +4ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/items, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/items/:id, PATCH} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/modifier-groups, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/modifier-groups, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/modifier-groups/:id, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/modifiers, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/modifiers, POST} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/modifiers/:id, PATCH} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/items/:id/modifier-groups, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mOrdersController {/orders}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/orders, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/orders/:id, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/orders/:id/items, PATCH} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/orders/:id/submit, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/orders/:id/serve, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/orders/:id/refund, POST} route[39m[38;5;3m +9ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mKdsController {/kds}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/kds/queue, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/kds/items/:id/status, PATCH} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPaymentsController {/payments}:[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/payments, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/payments/mixed, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mShiftsController {/shifts}:[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/shifts/open, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/shifts/:id/cash-in, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/shifts/:id/cash-out, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/shifts/:id/close, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/shifts/current, GET} route[39m[38;5;3m +1ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/shifts/:id, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mPrintController {/print/jobs}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/print/jobs, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/print/jobs, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/print/jobs/:id, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/print/jobs/:id/ack, POST} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RoutesResolver] [39m[32mReportsController {/reports}:[39m[38;5;3m +1ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/reports/shift/:id, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[RouterExplorer] [39m[32mMapped {/reports/daily, GET} route[39m[38;5;3m +2ms[39m
+[32m[Nest] 17532  - [39m20.01.2026, 00:03:43 [32m    LOG[39m [38;5;3m[NestApplication] [39m[32mNest application successfully started[39m[38;5;3m +7ms[39m
+LamPOS API listening on 3000
+{"type":"audit","status":"success","elapsedMs":23,"requestId":"ebaa8efc-15bd-40cb-899f-b0a754ed93e5","method":"POST","url":"/auth/login","userId":null,"role":"PUBLIC","body":{"pin":"3333","phone":"+70000000002"}}
+{"type":"audit","status":"success","elapsedMs":4,"requestId":"581028a2-b3fe-4343-b700-8d39e837ac34","method":"POST","url":"/auth/login","userId":null,"role":"PUBLIC","body":{"pin":"2222","phone":"+70000000001"}}
+{"type":"audit","status":"success","elapsedMs":3,"requestId":"42a4c54f-9f5e-456c-9384-5e4f2856d0d6","method":"POST","url":"/shifts/open","userId":"u_cashier","role":"CASHIER","body":{"openingCash":1000,"storeId":"store-1","posId":"pos-1"}}
+{"type":"audit","status":"success","elapsedMs":1,"requestId":"ae66c561-e563-4c9a-bf00-4ebd3b4481ce","method":"GET","url":"/menu","userId":"u_cashier","role":"CASHIER","body":{}}
+{"type":"audit","status":"success","elapsedMs":7,"requestId":"1ad177c9-9194-4aee-a9a4-585dfb76466a","method":"POST","url":"/orders","userId":"u_cashier","role":"CASHIER","body":{"orderSource":"POS","orderType":"DINE_IN","items":[{"modifiers":["95e6aea7-855c-4a2e-aad4-8a99df78461e","a0afcb9a-9b42-4e4b-85d9-a93fbf4dc898"],"productId":"b7c4901a-7fe2-4789-b89e-9845ce28c49f","qty":1}],"storeId":"store-1","posId":"pos-1"}}
+{"type":"audit","status":"success","elapsedMs":2,"requestId":"50338290-c4d4-43dd-950f-ec2afd795fe8","method":"POST","url":"/orders/9a896154-579c-4206-aa70-3160f2cdbf20/submit","userId":"u_cashier","role":"CASHIER","body":{}}
+{"type":"audit","status":"success","elapsedMs":1,"requestId":"44c9dd81-e231-4edd-88fc-86037f22aec2","method":"GET","url":"/print/jobs?status=QUEUED","userId":"u_manager","role":"MANAGER","body":{}}
+{"type":"audit","status":"success","elapsedMs":2,"requestId":"73b476f0-543d-4743-a791-212a3bed9c4c","method":"POST","url":"/print/jobs/aa266367-66a7-42d3-9302-2a6f80d63574/ack","userId":"u_manager","role":"MANAGER","body":{"status":"PRINTED"}}
+{"type":"audit","status":"success","elapsedMs":1,"requestId":"e08e2d5b-ee7d-4fb6-bb86-59c379c3624d","method":"POST","url":"/orders/9a896154-579c-4206-aa70-3160f2cdbf20/serve","userId":"u_cashier","role":"CASHIER","body":{}}
+{"type":"audit","status":"success","elapsedMs":7,"requestId":"658040ec-9b5b-4e85-8ee7-dc199f71ba27","method":"POST","url":"/payments","userId":"u_cashier","role":"CASHIER","body":{"orderId":"9a896154-579c-4206-aa70-3160f2cdbf20","method":"CASH","amount":250}}
+{"type":"audit","status":"success","elapsedMs":1,"requestId":"1833a862-dbc1-4f30-b1f5-b60c80ad5a23","method":"GET","url":"/print/jobs?status=QUEUED","userId":"u_manager","role":"MANAGER","body":{}}
+{"type":"audit","status":"success","elapsedMs":1,"requestId":"41198822-784c-493f-8a03-795f561a7deb","method":"GET","url":"/health","userId":null,"role":"PUBLIC","body":{}}
+{"type":"audit","status":"success","elapsedMs":1,"requestId":"bba1d36a-fe16-4d1b-80de-94797be964aa","method":"GET","url":"/health","userId":null,"role":"PUBLIC","body":{}}
+{"type":"audit","status":"success","elapsedMs":40,"requestId":"75ec5013-7ea6-46c7-8c33-f1247488a2e7","method":"POST","url":"/auth/login","userId":null,"role":"PUBLIC","body":{"phone":"+70000000002","pin":"3333"}}
+{"type":"audit","status":"success","elapsedMs":2,"requestId":"faa80203-2730-4fa5-8bad-eb2a6970b929","method":"GET","url":"/menu","userId":"u_cashier","role":"CASHIER","body":{}}
+{"type":"audit","status":"fail","elapsedMs":12,"errorCode":400,"requestId":"363c92e0-6f84-4a70-90e7-5d6ab4a5fc70","method":"POST","url":"/orders","userId":"u_cashier","role":"CASHIER","body":{"orderSource":"POS","orderType":"TAKEAWAY","items":[{"productId":null,"qty":1}],"storeId":"store_1","posId":"pos_1"}}
+{"type":"audit","status":"fail","elapsedMs":3,"errorCode":400,"requestId":"a58deccd-965b-447f-877b-aaa073704655","method":"POST","url":"/orders","userId":"u_cashier","role":"CASHIER","body":{"orderSource":"POS","orderType":"TAKEAWAY","items":[{"modifiers":"  ","productId":null,"qty":1}],"storeId":"store_1","posId":"pos_1"}}
+{"type":"audit","status":"success","elapsedMs":7,"requestId":"4dbf4415-88b8-46ca-a9a7-6ab3c7681d14","method":"POST","url":"/auth/login","userId":null,"role":"PUBLIC","body":{"phone":"+70000000002","pin":"3333"}}
+{"type":"audit","status":"success","elapsedMs":1,"requestId":"b43f47f0-e408-4ca9-a7fa-7e25f153c582","method":"GET","url":"/menu","userId":"u_cashier","role":"CASHIER","body":{}}
+{"type":"audit","status":"fail","elapsedMs":3,"errorCode":400,"requestId":"b02650b7-2aa9-4fb7-9340-483c79718ddf","method":"POST","url":"/orders","userId":"u_cashier","role":"CASHIER","body":{"orderSource":"POS","orderType":"TAKEAWAY","items":[{"modifiers":[null,null,null],"productId":null,"qty":1}],"storeId":"store_1","posId":"pos_1"}}
+{"type":"audit","status":"success","elapsedMs":9,"requestId":"e9297807-8b90-4dc6-90e1-a3baa97e1e92","method":"POST","url":"/auth/login","userId":null,"role":"PUBLIC","body":{"phone":"+70000000002","pin":"3333"}}
+{"type":"audit","status":"success","elapsedMs":0,"requestId":"430cb294-9112-4ec6-86e1-8397f7b704b7","method":"GET","url":"/menu","userId":"u_cashier","role":"CASHIER","body":{}}
+{"type":"audit","status":"success","elapsedMs":5,"requestId":"90ac61d3-3fcb-47fd-95ec-ed9a9a7d1f1e","method":"POST","url":"/auth/login","userId":null,"role":"PUBLIC","body":{"phone":"+70000000002","pin":"3333"}}
+{"type":"audit","status":"success","elapsedMs":1,"requestId":"81787ea8-58ca-4b60-9dd8-a66f1388b4d8","method":"GET","url":"/menu","userId":"u_cashier","role":"CASHIER","body":{}}
+{"type":"audit","status":"fail","elapsedMs":1,"errorCode":"UNKNOWN","requestId":"b635a803-bc68-42f8-94cf-4eaf5223ee79","method":"POST","url":"/orders","userId":"u_cashier","role":"CASHIER","body":{"orderSource":"POS","orderType":"TAKEAWAY","items":[{"modifiers":[],"productId":"b7c4901a-7fe2-4789-b89e-9845ce28c49f","qty":1}],"storeId":"store_1","posId":"pos_1"}}
+{"type":"audit","status":"success","elapsedMs":6,"requestId":"30e09dc1-b41f-4b66-9de2-fceb5dd58d94","method":"POST","url":"/auth/login","userId":null,"role":"PUBLIC","body":{"phone":"+70000000002","pin":"3333"}}
+{"type":"audit","status":"success","elapsedMs":0,"requestId":"5c38a37f-98b8-46c8-830d-310ac5c80355","method":"GET","url":"/menu","userId":"u_cashier","role":"CASHIER","body":{}}
+{"type":"audit","status":"fail","elapsedMs":2,"errorCode":"UNKNOWN","requestId":"0df4fbac-0cd1-4743-bf1e-f007ce083959","method":"POST","url":"/orders","userId":"u_cashier","role":"CASHIER","body":{"orderSource":"POS","orderType":"TAKEAWAY","items":[{"productId":"b7c4901a-7fe2-4789-b89e-9845ce28c49f","qty":1}],"storeId":"store_1","posId":"pos_1"}}
+{"type":"audit","status":"success","elapsedMs":7,"requestId":"fafcf7de-7ca7-44eb-a33f-db605dbb2319","method":"POST","url":"/auth/login","userId":null,"role":"PUBLIC","body":{"phone":"+70000000002","pin":"3333"}}
+{"type":"audit","status":"success","elapsedMs":1,"requestId":"734f5934-ffda-4a37-803e-0f3e099e35e5","method":"GET","url":"/menu","userId":"u_cashier","role":"CASHIER","body":{}}
+{"type":"audit","status":"success","elapsedMs":7,"requestId":"cea8114d-9cf5-4c61-913f-0254191354e8","method":"POST","url":"/auth/login","userId":null,"role":"PUBLIC","body":{"phone":"+70000000002","pin":"3333"}}
+{"type":"audit","status":"success","elapsedMs":1,"requestId":"364fc462-ddbc-461b-ab48-dc7dbda7488d","method":"GET","url":"/menu","userId":"u_cashier","role":"CASHIER","body":{}}
+{"type":"audit","status":"success","elapsedMs":6,"requestId":"073524d3-8cf3-473d-be6d-11937c917ea1","method":"POST","url":"/auth/login","userId":null,"role":"PUBLIC","body":{"phone":"+70000000002","pin":"3333"}}
+{"type":"audit","status":"success","elapsedMs":0,"requestId":"38ec6404-3831-4103-ac4f-dfa57718cad7","method":"GET","url":"/menu","userId":"u_cashier","role":"CASHIER","body":{}}
+{"type":"audit","status":"success","elapsedMs":5,"requestId":"4358b176-4d93-47fc-b4f6-aabe97c2bd55","method":"POST","url":"/auth/login","userId":null,"role":"PUBLIC","body":{"phone":"+70000000002","pin":"3333"}}
+{"type":"audit","status":"success","elapsedMs":1,"requestId":"35142b3f-cac6-40b9-ad97-80c2198477b1","method":"GET","url":"/menu","userId":"u_cashier","role":"CASHIER","body":{}}
+{"type":"audit","status":"fail","elapsedMs":2,"errorCode":"UNKNOWN","requestId":"e6d5ed89-5c1c-4371-beaf-8ba411451359","method":"POST","url":"/orders","userId":"u_cashier","role":"CASHIER","body":{"orderSource":"POS","orderType":"TAKEAWAY","items":[{"productId":"b7c4901a-7fe2-4789-b89e-9845ce28c49f","qty":1}],"storeId":"store_1","posId":"pos_1"}}
+{"type":"audit","status":"success","elapsedMs":6,"requestId":"2b3359cd-d548-4794-bf41-fa61b44632b3","method":"POST","url":"/auth/login","userId":null,"role":"PUBLIC","body":{"phone":"+70000000002","pin":"3333"}}
+{"type":"audit","status":"success","elapsedMs":0,"requestId":"73c575ea-5fc9-4eef-8f10-e4bb1a8c43ee","method":"GET","url":"/menu","userId":"u_cashier","role":"CASHIER","body":{}}
+{"type":"audit","status":"fail","elapsedMs":1,"errorCode":400,"requestId":"41e57670-dc73-4d92-8d89-7a22c81fa484","method":"POST","url":"/orders","userId":"u_cashier","role":"CASHIER","body":{"orderSource":"POS","orderType":"TAKEAWAY","items":[{"modifiers":"95e6aea7-855c-4a2e-aad4-8a99df78461e a0afcb9a-9b42-4e4b-85d9-a93fbf4dc898 8c4c1de9-3f20-4c2b-a8fc-32cddb4f59cb","productId":"b7c4901a-7fe2-4789-b89e-9845ce28c49f","qty":1}],"storeId":"store_1","posId":"pos_1"}}
+{"type":"audit","status":"success","elapsedMs":6,"requestId":"f63d0012-7607-44be-8ed6-6a2b6e3bf32f","method":"POST","url":"/auth/login","userId":null,"role":"PUBLIC","body":{"phone":"+70000000002","pin":"3333"}}
+{"type":"audit","status":"success","elapsedMs":0,"requestId":"bae69421-5be1-4bcd-b2f3-8887129870b8","method":"GET","url":"/menu","userId":"u_cashier","role":"CASHIER","body":{}}
+{"type":"audit","status":"success","elapsedMs":7,"requestId":"a34cebf9-592c-4682-a99b-13e64fecd3b8","method":"POST","url":"/auth/login","userId":null,"role":"PUBLIC","body":{"phone":"+70000000002","pin":"3333"}}
+{"type":"audit","status":"success","elapsedMs":1,"requestId":"aebe1c8d-f03d-4b27-91a8-bbe94656e250","method":"GET","url":"/menu","userId":"u_cashier","role":"CASHIER","body":{}}
+{"type":"audit","status":"success","elapsedMs":5,"requestId":"b5ea2eff-717e-42c7-bffc-739e29286b14","method":"POST","url":"/auth/login","userId":null,"role":"PUBLIC","body":{"phone":"+70000000002","pin":"3333"}}
+{"type":"audit","status":"success","elapsedMs":0,"requestId":"0026c33e-2ff5-45b4-b6f3-1cc9ec933fb8","method":"GET","url":"/menu","userId":"u_cashier","role":"CASHIER","body":{}}
+{"type":"audit","status":"success","elapsedMs":1,"requestId":"350a2c66-3111-4a3a-8a6a-9021b9c1ebf7","method":"POST","url":"/orders","userId":"u_cashier","role":"CASHIER","body":{"orderSource":"POS","orderType":"TAKEAWAY","items":[{"modifiers":["95e6aea7-855c-4a2e-aad4-8a99df78461e","a0afcb9a-9b42-4e4b-85d9-a93fbf4dc898","8c4c1de9-3f20-4c2b-a8fc-32cddb4f59cb"],"productId":"b7c4901a-7fe2-4789-b89e-9845ce28c49f","qty":1}],"storeId":"store_1","posId":"pos_1"}}
+{"type":"audit","status":"fail","elapsedMs":1,"errorCode":"UNKNOWN","requestId":"5c6f6c58-185e-4430-b890-cfe584c641a5","method":"POST","url":"/orders/ad287e09-6c09-4b98-a766-b1165b6c398d/submit","userId":"u_cashier","role":"CASHIER","body":{}}
+{"type":"audit","status":"success","elapsedMs":6,"requestId":"2569a472-ac49-446f-9612-e3b451e0bc46","method":"POST","url":"/auth/login","userId":null,"role":"PUBLIC","body":{"phone":"+70000000002","pin":"3333"}}
+{"type":"audit","status":"success","elapsedMs":2,"requestId":"1d4f00fd-cbff-432b-8672-6d2f2f5b1ea7","method":"POST","url":"/shifts/open","userId":"u_cashier","role":"CASHIER","body":{"posId":"pos_1","storeId":"store_1","openingCash":0}}
+{"type":"audit","status":"success","elapsedMs":0,"requestId":"85b3fa71-1bd2-4efa-8730-94ae5e438c7a","method":"GET","url":"/menu","userId":"u_cashier","role":"CASHIER","body":{}}
+{"type":"audit","status":"success","elapsedMs":1,"requestId":"929950e1-e6a9-4085-9cbb-7fac509521ce","method":"POST","url":"/orders","userId":"u_cashier","role":"CASHIER","body":{"orderSource":"POS","orderType":"TAKEAWAY","items":[{"modifiers":["95e6aea7-855c-4a2e-aad4-8a99df78461e","a0afcb9a-9b42-4e4b-85d9-a93fbf4dc898","8c4c1de9-3f20-4c2b-a8fc-32cddb4f59cb"],"productId":"b7c4901a-7fe2-4789-b89e-9845ce28c49f","qty":1}],"storeId":"store_1","posId":"pos_1"}}
+{"type":"audit","status":"success","elapsedMs":2,"requestId":"49326998-6212-4ce3-82d1-386c4b0ca0c3","method":"POST","url":"/orders/788b777c-9066-42a2-a05e-193d86037fb9/submit","userId":"u_cashier","role":"CASHIER","body":{}}
+{"type":"audit","status":"success","elapsedMs":1,"requestId":"523c6218-706f-4afe-b792-4ecfaa84c3bd","method":"GET","url":"/health","userId":null,"role":"PUBLIC","body":{}}
+{"type":"audit","status":"success","elapsedMs":1,"requestId":"5b89518e-e9d3-4b20-82a0-c68c227af757","method":"GET","url":"/health","userId":null,"role":"PUBLIC","body":{}}

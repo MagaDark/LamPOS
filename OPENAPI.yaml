@@ -1,0 +1,2047 @@
+openapi: 3.0.3
+info:
+  title: LamPOS API
+  version: 1.0.0
+servers:
+  - url: /api/v1
+tags:
+  - name: auth
+  - name: users
+  - name: menu
+  - name: orders
+  - name: payments
+  - name: shifts
+  - name: kds
+  - name: inventory
+  - name: reports
+  - name: audit
+  - name: print
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  parameters:
+    Page:
+      in: query
+      name: page
+      schema:
+        type: integer
+        minimum: 1
+      example: 1
+    Limit:
+      in: query
+      name: limit
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 200
+      example: 50
+    IdempotencyKey:
+      in: header
+      name: Idempotency-Key
+      required: true
+      schema:
+        type: string
+  responses:
+    Unauthorized:
+      description: Unauthorized
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            auth_invalid:
+              value:
+                error:
+                  code: AUTH_INVALID_CREDENTIALS
+                  message: Invalid credentials
+                  details: {}
+                  requestId: req_123
+    Forbidden:
+      description: Forbidden
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            forbidden:
+              value:
+                error:
+                  code: FORBIDDEN
+                  message: Permission denied
+                  details: {}
+                  requestId: req_124
+    NotFound:
+      description: Not found
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            not_found:
+              value:
+                error:
+                  code: NOT_FOUND
+                  message: Resource not found
+                  details: {}
+                  requestId: req_125
+    ValidationError:
+      description: Validation error
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            validation:
+              value:
+                error:
+                  code: VALIDATION_ERROR
+                  message: Invalid payload
+                  details:
+                    field: name
+                  requestId: req_126
+    Conflict:
+      description: Conflict
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            conflict:
+              value:
+                error:
+                  code: CONFLICT
+                  message: State conflict
+                  details: {}
+                  requestId: req_127
+    IdempotencyConflict:
+      description: Idempotency conflict
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            idempotency:
+              value:
+                error:
+                  code: IDEMPOTENCY_CONFLICT
+                  message: Idempotency key reused with different payload
+                  details: {}
+                  requestId: req_128
+    ServerError:
+      description: Server error
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+          examples:
+            error:
+              value:
+                error:
+                  code: INTERNAL_ERROR
+                  message: Unexpected error
+                  details: {}
+                  requestId: req_129
+  schemas:
+    ErrorResponse:
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            details:
+              type: object
+            requestId:
+              type: string
+    UserRole:
+      type: string
+      enum: [OWNER, MANAGER, CASHIER, BARISTA, KITCHEN]
+    OrderType:
+      type: string
+      enum: [DINE_IN, TAKEAWAY, PICKUP, DELIVERY]
+    OrderSource:
+      type: string
+      enum: [POS, WAITER, ADMIN, API]
+    OrderStatus:
+      type: string
+      enum: [DRAFT, SUBMITTED, IN_PROGRESS, READY, SERVED, CLOSED, CANCELLED, REFUNDED]
+    PaymentStatus:
+      type: string
+      enum: [PENDING, CAPTURED, VOIDED, REFUNDED, FAILED]
+    OrderPaymentStatus:
+      type: string
+      enum: [UNPAID, PARTIALLY_PAID, PAID, REFUNDED]
+    FulfillmentStatus:
+      type: string
+      enum: [NONE, QUEUED, PREPARING, READY_FOR_PICKUP, OUT_FOR_DELIVERY, DELIVERED, FAILED]
+    PaymentMethod:
+      type: string
+      enum: [CASH, CARD, MIXED]
+    KdsStatus:
+      type: string
+      enum: [NEW, COOKING, DONE, CANCELLED]
+    Money:
+      type: object
+      properties:
+        amount:
+          type: number
+          format: float
+        currency:
+          type: string
+          example: RUB
+    IdResponse:
+      type: object
+      properties:
+        id:
+          type: string
+    PaginationMeta:
+      type: object
+      properties:
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+    AuthResponse:
+      type: object
+      properties:
+        accessToken:
+          type: string
+        refreshToken:
+          type: string
+        user:
+          $ref: "#/components/schemas/User"
+    User:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        phone:
+          type: string
+        role:
+          $ref: "#/components/schemas/UserRole"
+    Category:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        sortOrder:
+          type: integer
+        isHidden:
+          type: boolean
+    Item:
+      type: object
+      properties:
+        id:
+          type: string
+        categoryId:
+          type: string
+        sku:
+          type: string
+        name:
+          type: string
+        type:
+          type: string
+          enum: [ITEM, COMBO]
+        price:
+          type: number
+          format: float
+        vat:
+          type: number
+          format: float
+        active:
+          type: boolean
+        isHidden:
+          type: boolean
+        station:
+          type: string
+        printGroup:
+          type: string
+        modifierGroupIds:
+          type: array
+          items:
+            type: string
+    ModifierGroup:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        required:
+          type: boolean
+        minSelect:
+          type: integer
+        maxSelect:
+          type: integer
+        multiSelect:
+          type: boolean
+    Modifier:
+      type: object
+      properties:
+        id:
+          type: string
+        groupId:
+          type: string
+        name:
+          type: string
+        priceDelta:
+          type: number
+          format: float
+        isDefault:
+          type: boolean
+    OrderItemModifier:
+      type: object
+      properties:
+        modifierId:
+          type: string
+    OrderItem:
+      type: object
+      properties:
+        productId:
+          type: string
+        qty:
+          type: number
+        modifiers:
+          type: array
+          items:
+            $ref: "#/components/schemas/OrderItemModifier"
+        comment:
+          type: string
+        unitPrice:
+          type: number
+          format: float
+    Order:
+      type: object
+      properties:
+        id:
+          type: string
+        status:
+          $ref: "#/components/schemas/OrderStatus"
+        posId:
+          type: string
+        storeId:
+          type: string
+        shiftId:
+          type: string
+        orderType:
+          $ref: "#/components/schemas/OrderType"
+        orderSource:
+          $ref: "#/components/schemas/OrderSource"
+        paymentStatus:
+          $ref: "#/components/schemas/OrderPaymentStatus"
+        fulfillmentStatus:
+          $ref: "#/components/schemas/FulfillmentStatus"
+        totalAmount:
+          type: number
+          format: float
+        paidAmount:
+          type: number
+          format: float
+        dueAmount:
+          type: number
+          format: float
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/OrderItem"
+    Payment:
+      type: object
+      properties:
+        id:
+          type: string
+        orderId:
+          type: string
+        shiftId:
+          type: string
+        method:
+          $ref: "#/components/schemas/PaymentMethod"
+        amount:
+          type: number
+          format: float
+        status:
+          $ref: "#/components/schemas/PaymentStatus"
+        idempotencyKey:
+          type: string
+        createdBy:
+          type: string
+        createdAt:
+          type: string
+    Shift:
+      type: object
+      properties:
+        id:
+          type: string
+        registerId:
+          type: string
+        status:
+          type: string
+        openedAt:
+          type: string
+        closedAt:
+          type: string
+    KdsOrderStatusUpdate:
+      type: object
+      properties:
+        status:
+          $ref: "#/components/schemas/KdsStatus"
+    InventoryItem:
+      type: object
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        unit:
+          type: string
+    StockMove:
+      type: object
+      properties:
+        id:
+          type: string
+        inventoryItemId:
+          type: string
+        type:
+          type: string
+        qty:
+          type: number
+        reason:
+          type: string
+    OrderCreateRequest:
+      type: object
+      required: [posId, storeId, orderType, orderSource, items]
+      properties:
+        posId:
+          type: string
+        storeId:
+          type: string
+        orderType:
+          $ref: "#/components/schemas/OrderType"
+        orderSource:
+          $ref: "#/components/schemas/OrderSource"
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/OrderItem"
+    OrderUpdateRequest:
+      type: object
+      properties:
+        pin:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/OrderItem"
+    DiscountRequest:
+      type: object
+      properties:
+        type:
+          type: string
+          enum: [percent, amount]
+        value:
+          type: number
+        reason:
+          type: string
+    CancelRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+        pin:
+          type: string
+    RefundRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+        pin:
+          type: string
+    PaymentRequest:
+      type: object
+      required: [orderId, method, amount]
+      properties:
+        orderId:
+          type: string
+        method:
+          $ref: "#/components/schemas/PaymentMethod"
+        amount:
+          type: number
+          format: float
+    MixedPaymentRequest:
+      type: object
+      required: [orderId, parts]
+      properties:
+        orderId:
+          type: string
+        parts:
+          type: array
+          items:
+            $ref: "#/components/schemas/PaymentRequest"
+    ShiftOpenRequest:
+      type: object
+      required: [posId, storeId, openingCash]
+      properties:
+        posId:
+          type: string
+        storeId:
+          type: string
+        openingCash:
+          type: number
+    ShiftCloseRequest:
+      type: object
+      required: [closingCashDeclared]
+      properties:
+        closingCashDeclared:
+          type: number
+        pin:
+          type: string
+    CashMovementRequest:
+      type: object
+      required: [amount]
+      properties:
+        amount:
+          type: number
+        reason:
+          type: string
+    PrintJobRequest:
+      type: object
+      properties:
+        storeId:
+          type: string
+        posId:
+          type: string
+        orderId:
+          type: string
+        type:
+          type: string
+          enum: [RECEIPT, KITCHEN_TICKET]
+        station:
+          type: string
+        printGroup:
+          type: string
+        printerId:
+          type: string
+        payload:
+          type: object
+    PrintJob:
+      type: object
+      properties:
+        id:
+          type: string
+        storeId:
+          type: string
+        posId:
+          type: string
+        orderId:
+          type: string
+        type:
+          type: string
+          enum: [RECEIPT, KITCHEN_TICKET]
+        station:
+          type: string
+        printGroup:
+          type: string
+        printerId:
+          type: string
+        payload:
+          type: object
+        status:
+          type: string
+          enum: [QUEUED, SENT, PRINTED, FAILED, CANCELLED]
+        attempts:
+          type: integer
+        lastError:
+          type: string
+        idempotencyKey:
+          type: string
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+    MenuResponse:
+      type: object
+      properties:
+        version:
+          type: integer
+        categories:
+          type: array
+          items:
+            $ref: "#/components/schemas/Category"
+        products:
+          type: array
+          items:
+            $ref: "#/components/schemas/Item"
+        modifierGroups:
+          type: array
+          items:
+            $ref: "#/components/schemas/ModifierGroup"
+        modifiers:
+          type: array
+          items:
+            $ref: "#/components/schemas/Modifier"
+    Shift:
+      type: object
+      properties:
+        id:
+          type: string
+        posId:
+          type: string
+        storeId:
+          type: string
+        openedBy:
+          type: string
+        openedAt:
+          type: string
+        openingCash:
+          type: number
+        closedBy:
+          type: string
+        closedAt:
+          type: string
+        closingCashDeclared:
+          type: number
+        cashInTotal:
+          type: number
+        cashOutTotal:
+          type: number
+        cashSalesTotal:
+          type: number
+        cardSalesTotal:
+          type: number
+        mixedSalesTotal:
+          type: number
+        refundsCashTotal:
+          type: number
+        refundsCardTotal:
+          type: number
+        status:
+          type: string
+          enum: [OPEN, CLOSED]
+    ShiftReportResponse:
+      type: object
+      properties:
+        shiftId:
+          type: string
+        revenue:
+          type: number
+        checks:
+          type: integer
+        avgCheck:
+          type: number
+        payments:
+          type: object
+          properties:
+            cash:
+              type: number
+            card:
+              type: number
+            mixed:
+              type: number
+        refunds:
+          type: object
+          properties:
+            cash:
+              type: number
+            card:
+              type: number
+        cash:
+          type: object
+          properties:
+            opening:
+              type: number
+            in:
+              type: number
+            out:
+              type: number
+            expected:
+              type: number
+            declared:
+              type: number
+            diff:
+              type: number
+    DailyReportResponse:
+      type: object
+      properties:
+        date:
+          type: string
+        storeId:
+          type: string
+        revenue:
+          type: number
+        checks:
+          type: integer
+        avgCheck:
+          type: number
+        payments:
+          type: object
+          properties:
+            cash:
+              type: number
+            card:
+              type: number
+paths:
+  /auth/login:
+    post:
+      tags: [auth]
+      summary: Login
+      x-roles: [PUBLIC]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                phone:
+                  type: string
+                pin:
+                  type: string
+            examples:
+              login:
+                value:
+                  phone: "+7..."
+                  pin: "1234"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /auth/refresh:
+    post:
+      tags: [auth]
+      summary: Refresh token
+      x-roles: [PUBLIC]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                refreshToken:
+                  type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /auth/logout:
+    post:
+      tags: [auth]
+      summary: Logout
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, CASHIER, BARISTA, KITCHEN]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  ok:
+                    type: boolean
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /menu:
+    get:
+      tags: [menu]
+      summary: Get full menu
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, CASHIER, BARISTA, KITCHEN]
+      parameters:
+        - in: header
+          name: If-None-Match
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          headers:
+            ETag:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MenuResponse"
+        "304":
+          description: Not modified
+  /users:
+    get:
+      tags: [users]
+      summary: List users
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER]
+      parameters:
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/Limit"
+        - in: query
+          name: q
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UserListResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+    post:
+      tags: [users]
+      summary: Create user
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/User"
+            examples:
+              create:
+                value:
+                  name: "Иван"
+                  role: "CASHIER"
+                  phone: "+7..."
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+  /users/{id}:
+    patch:
+      tags: [users]
+      summary: Update user
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/User"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /users/{id}/reset-pin:
+    post:
+      tags: [users]
+      summary: Reset user PIN
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "204":
+          description: No content
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /categories:
+    get:
+      tags: [menu]
+      summary: List categories
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, CASHIER, BARISTA, KITCHEN]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CategoryListResponse"
+    post:
+      tags: [menu]
+      summary: Create category
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Category"
+            examples:
+              create:
+                value:
+                  name: "Кофе"
+                  sortOrder: 1
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Category"
+  /categories/{id}:
+    patch:
+      tags: [menu]
+      summary: Update category
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Category"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Category"
+  /items:
+    get:
+      tags: [menu]
+      summary: List items
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, CASHIER, BARISTA, KITCHEN]
+      parameters:
+        - in: query
+          name: q
+          schema:
+            type: string
+        - in: query
+          name: categoryId
+          schema:
+            type: string
+        - in: query
+          name: active
+          schema:
+            type: boolean
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ItemListResponse"
+    post:
+      tags: [menu]
+      summary: Create item
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Item"
+            examples:
+              create:
+                value:
+                  name: "Латте"
+                  sku: "LATTE-250"
+                  price: 250
+                  categoryId: "cat_1"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Item"
+  /items/{id}:
+    patch:
+      tags: [menu]
+      summary: Update item
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Item"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Item"
+  /modifier-groups:
+    get:
+      tags: [menu]
+      summary: List modifier groups
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, CASHIER, BARISTA, KITCHEN]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ModifierGroupListResponse"
+    post:
+      tags: [menu]
+      summary: Create modifier group
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ModifierGroup"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ModifierGroup"
+  /modifiers:
+    get:
+      tags: [menu]
+      summary: List modifiers
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, CASHIER, BARISTA, KITCHEN]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ModifierListResponse"
+    post:
+      tags: [menu]
+      summary: Create modifier
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Modifier"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Modifier"
+  /items/{id}/modifier-groups:
+    post:
+      tags: [menu]
+      summary: Attach modifier groups
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                groupIds:
+                  type: array
+                  items:
+                    type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Item"
+  /orders:
+    post:
+      tags: [orders]
+      summary: Create order
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, CASHIER, BARISTA]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderCreateRequest"
+            examples:
+              create:
+                value:
+                  posId: "pos_1"
+                  storeId: "store_1"
+                  orderType: "DINE_IN"
+                  orderSource: "POS"
+                  items:
+                    - productId: "item_1"
+                      qty: 1
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderResponse"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "422":
+          $ref: "#/components/responses/ValidationError"
+  /orders/{id}:
+    get:
+      tags: [orders]
+      summary: Get order
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, CASHIER, BARISTA, KITCHEN]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderResponse"
+  /orders/{id}/items:
+    patch:
+      tags: [orders]
+      summary: Update order items
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, CASHIER, BARISTA]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/OrderUpdateRequest"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderResponse"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /orders/{id}/submit:
+    post:
+      tags: [orders]
+      summary: Submit order to KDS
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, CASHIER, BARISTA]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderResponse"
+  /orders/{id}/serve:
+    post:
+      tags: [orders]
+      summary: Mark order served
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, CASHIER, BARISTA]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderResponse"
+  /orders/{id}/discount:
+    post:
+      tags: [orders]
+      summary: Apply discount
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, CASHIER]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DiscountRequest"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderResponse"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /orders/{id}/cancel:
+    post:
+      tags: [orders]
+      summary: Cancel order
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, CASHIER, BARISTA]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CancelRequest"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/OrderResponse"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+  /orders/{id}/refund:
+    post:
+      tags: [orders]
+      summary: Refund order
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RefundRequest"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentResponse"
+        "409":
+          $ref: "#/components/responses/IdempotencyConflict"
+  /payments:
+    post:
+      tags: [payments]
+      summary: Create payment
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, CASHIER, BARISTA]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaymentRequest"
+            examples:
+              cash:
+                value:
+                  orderId: "ord_1"
+                  method: "CASH"
+                  amount: 1240
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentListResponse"
+        "409":
+          $ref: "#/components/responses/IdempotencyConflict"
+  /payments/mixed:
+    post:
+      tags: [payments]
+      summary: Create mixed payment
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, CASHIER, BARISTA]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MixedPaymentRequest"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PaymentResponse"
+        "409":
+          $ref: "#/components/responses/IdempotencyConflict"
+  /shifts/open:
+    post:
+      tags: [shifts]
+      summary: Open shift
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, CASHIER]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ShiftOpenRequest"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShiftResponse"
+        "409":
+          $ref: "#/components/responses/Conflict"
+  /shifts/{id}/cash-in:
+    post:
+      tags: [shifts]
+      summary: Cash in
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, CASHIER]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CashMovementRequest"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShiftResponse"
+  /shifts/{id}/cash-out:
+    post:
+      tags: [shifts]
+      summary: Cash out
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, CASHIER]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CashMovementRequest"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShiftResponse"
+  /shifts/{id}/close:
+    post:
+      tags: [shifts]
+      summary: Close shift
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, CASHIER]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ShiftCloseRequest"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShiftResponse"
+  /shifts/current:
+    get:
+      tags: [shifts]
+      summary: Current shift
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, CASHIER]
+      parameters:
+        - in: query
+          name: posId
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShiftResponse"
+  /shifts/{id}:
+    get:
+      tags: [shifts]
+      summary: Get shift
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, CASHIER]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShiftResponse"
+  /kds/queue:
+    get:
+      tags: [kds]
+      summary: KDS queue
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, KITCHEN]
+      parameters:
+        - in: query
+          name: station
+          schema:
+            type: string
+        - in: query
+          name: printGroup
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KdsOrdersResponse"
+  /kds/items/{id}/status:
+    patch:
+      tags: [kds]
+      summary: Update KDS item status
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, KITCHEN]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/KdsOrderStatusUpdate"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/KdsQueueItem"
+  /inventory/items:
+    get:
+      tags: [inventory]
+      summary: List inventory items
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InventoryItemsResponse"
+    post:
+      tags: [inventory]
+      summary: Create inventory item
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InventoryItem"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/InventoryItem"
+  /inventory/stock-moves:
+    post:
+      tags: [inventory]
+      summary: Create stock move
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StockMove"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StockMoveResponse"
+  /reports/summary:
+    get:
+      tags: [reports]
+      summary: Summary report
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER]
+      parameters:
+        - in: query
+          name: range
+          required: true
+          schema:
+            type: string
+            enum: [day, week, month]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportSummaryResponse"
+  /reports/top-items:
+    get:
+      tags: [reports]
+      summary: Top items report
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER]
+      parameters:
+        - in: query
+          name: range
+          required: true
+          schema:
+            type: string
+            enum: [day, week, month]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportTopItemsResponse"
+  /reports/payments:
+    get:
+      tags: [reports]
+      summary: Payments report
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER]
+      parameters:
+        - in: query
+          name: range
+          required: true
+          schema:
+            type: string
+            enum: [day, week, month]
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ReportPaymentsResponse"
+  /audit:
+    get:
+      tags: [audit]
+      summary: Audit log
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER]
+      parameters:
+        - in: query
+          name: from
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: to
+          required: true
+          schema:
+            type: string
+        - $ref: "#/components/parameters/Page"
+        - $ref: "#/components/parameters/Limit"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuditListResponse"
+  /print/jobs:
+    post:
+      tags: [print]
+      summary: Create print job
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, CASHIER, BARISTA, KITCHEN]
+      parameters:
+        - $ref: "#/components/parameters/IdempotencyKey"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PrintJobRequest"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PrintJobResponse"
+    get:
+      tags: [print]
+      summary: List print jobs
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, KITCHEN]
+      parameters:
+        - in: query
+          name: status
+          schema:
+            type: string
+            enum: [QUEUED, SENT, PRINTED, FAILED, CANCELLED]
+        - in: query
+          name: posId
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PrintJobListResponse"
+  /print/jobs/{id}:
+    get:
+      tags: [print]
+      summary: Get print job
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, KITCHEN]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PrintJobResponse"
+  /print/jobs/{id}/ack:
+    post:
+      tags: [print]
+      summary: Ack print job
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER, KITCHEN]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                status:
+                  type: string
+                  enum: [PRINTED, FAILED]
+                error:
+                  type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PrintJobResponse"
+    AuditLogItem:
+      type: object
+      properties:
+        id:
+          type: string
+        action:
+          type: string
+        targetType:
+          type: string
+        targetId:
+          type: string
+        reason:
+          type: string
+        createdAt:
+          type: string
+    KdsOrder:
+      type: object
+      properties:
+        id:
+          type: string
+        orderId:
+          type: string
+        status:
+          $ref: "#/components/schemas/KdsStatus"
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/OrderItem"
+    KdsQueueItem:
+      type: object
+      properties:
+        id:
+          type: string
+        orderId:
+          type: string
+        itemId:
+          type: string
+        name:
+          type: string
+        status:
+          $ref: "#/components/schemas/KdsStatus"
+        station:
+          type: string
+        printGroup:
+          type: string
+    UserListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/User"
+        meta:
+          $ref: "#/components/schemas/PaginationMeta"
+    CategoryListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Category"
+    ItemListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Item"
+    ModifierGroupListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/ModifierGroup"
+    ModifierListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/Modifier"
+    OrderResponse:
+      type: object
+      properties:
+        order:
+          $ref: "#/components/schemas/Order"
+    PaymentResponse:
+      type: object
+      properties:
+        payment:
+          $ref: "#/components/schemas/Payment"
+    PaymentListResponse:
+      type: object
+      properties:
+        payments:
+          type: array
+          items:
+            $ref: "#/components/schemas/Payment"
+    ShiftResponse:
+      type: object
+      properties:
+        shift:
+          $ref: "#/components/schemas/Shift"
+    KdsOrdersResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/KdsQueueItem"
+    InventoryItemsResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/InventoryItem"
+    StockMoveResponse:
+      type: object
+      properties:
+        move:
+          $ref: "#/components/schemas/StockMove"
+    ReportSummaryResponse:
+      type: object
+      properties:
+        revenue:
+          type: number
+        checks:
+          type: integer
+        avgCheck:
+          type: number
+    ReportTopItemsResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              itemId:
+                type: string
+              name:
+                type: string
+              qty:
+                type: number
+    ReportPaymentsResponse:
+      type: object
+      properties:
+        cash:
+          type: number
+        card:
+          type: number
+        mixed:
+          type: number
+    AuditListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/AuditLogItem"
+        meta:
+          $ref: "#/components/schemas/PaginationMeta"
+    PrintJobResponse:
+      type: object
+      properties:
+        job:
+          $ref: "#/components/schemas/PrintJob"
+    PrintJobListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/PrintJob"
+  /reports/shift/{id}:
+    get:
+      tags: [reports]
+      summary: Shift report
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER]
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ShiftReportResponse"
+  /reports/daily:
+    get:
+      tags: [reports]
+      summary: Daily report
+      security:
+        - bearerAuth: []
+      x-roles: [OWNER, MANAGER]
+      parameters:
+        - in: query
+          name: date
+          required: true
+          schema:
+            type: string
+        - in: query
+          name: storeId
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DailyReportResponse"
