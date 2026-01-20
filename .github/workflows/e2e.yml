@@ -8,6 +8,9 @@ on:
 jobs:
   e2e:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
     services:
       postgres:
         image: postgres:15
@@ -44,6 +47,8 @@ jobs:
           cache: "npm"
       - name: Install psql client
         run: sudo apt-get update && sudo apt-get install -y postgresql-client
+      - name: Ensure scripts are executable
+        run: chmod +x scripts/db-migrate.sh scripts/db-seed.sh
       - name: Install deps
         run: npm ci
       - name: Migrate DB
